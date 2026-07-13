@@ -79,3 +79,20 @@ Commit: feat: main UI pages (ดู hash จริงจากคำสั่ง
 - Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
 - เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
 - แนะนำ: ติดตั้ง Claude in Chrome extension บนเครื่องนี้ (ถ้าต้องการให้ Claude ทดสอบ UI ผ่านเบราว์เซอร์จริงได้เองใน Module ถัดไป)
+
+---
+
+## [2026-07-14] สรุปสถานะโปรเจกต์ท้าย session (หยุดพักตามคำขอผู้ใช้)
+สถานะ: Module 0–3 ผ่านครบแล้ว, พักงานตามคำขอผู้ใช้ ยังไม่เริ่ม Module 4
+สิ่งที่ทำสะสมถึงตอนนี้:
+- Module 0: Environment Setup & Repo Init — ผ่าน (XAMPP: Apache 2.4.58 / PHP 8.2.12 / MariaDB 10.4.32, Composer 2.10.2, โครงสร้างโฟลเดอร์, Skills 5 ตัว, git init)
+- Module 1: Database Design — ผ่าน (5 ตาราง + migration/seed script, ทดสอบ idempotent แล้ว)
+- Module 2: Backend Core CRUD API — ผ่าน (Equipment + CalibrationRecord CRUD ผ่าน REST API, validate ฝั่ง server ครบ)
+- Module 3: Frontend หลัก — ผ่าน (หน้ารายการ/รายละเอียด/ฟอร์ม เพิ่ม-แก้ไข equipment และ calibration records ผู้ใช้ทดสอบเบราว์เซอร์จริงยืนยันแล้ว)
+Git: local commits ทั้งหมด 5 ตัว ล่าสุดคือ `0c6798d` (feat: main UI pages) — ยังไม่ได้ผูก remote และยังไม่ push
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้ (สะสม ยังไม่ได้ตอบ):
+- Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → ต้องถามก่อนเริ่ม Module 4 (ขั้นต่อไป)
+- มีหน้า Login หรือไม่ → รอถามที่จุดหยุดทดสอบ 70% (หลัง Module 4)
+- Threshold วันแจ้งเตือนล่วงหน้า (เช่น 30/15/7 วัน) → รอถามก่อนเริ่ม Module 6
+- เวลาที่พร้อมผูก remote GitHub และยืนยัน auth → รอถามก่อน Module 8
+Session ถัดไป: เริ่มจากถามผู้ใช้เรื่อง column mapping ก่อนเริ่ม Module 4 (Import Excel/CSV) ตามกติกาข้อ 5 ของ CLAUDE.md
