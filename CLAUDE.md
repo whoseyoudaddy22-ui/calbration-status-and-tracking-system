@@ -35,13 +35,13 @@
 | ส่วน | เทคโนโลยี | สถานะ |
 |---|---|---|
 | Frontend | HTML5, CSS3, JavaScript (Vanilla) + Chart.js | ยืนยันแล้ว |
-| Backend | PHP (OOP + PDO, ไม่ใช้ framework ใหญ่) | ยืนยันแล้ว |
-| Database | MySQL / MariaDB | ยืนยันแล้ว |
-| Import Excel/CSV | PhpSpreadsheet (ผ่าน Composer) | ยืนยันแล้ว |
+| Backend | PHP 8.2.12 (OOP + PDO, ไม่ใช้ framework ใหญ่) | ยืนยันแล้ว |
+| Database | MariaDB 10.4.32 (ผ่าน XAMPP) | ยืนยันแล้ว |
+| Import Excel/CSV | PhpSpreadsheet (ผ่าน Composer 2.10.2) | ยืนยันแล้ว |
 | แจ้งเตือน | Dashboard in-app + LINE Messaging API | ยืนยันแล้ว — **ไม่ใช้ LINE Notify เพราะถูกยกเลิกบริการไปแล้วตั้งแต่ 31 มี.ค. 2025** |
-| Dev Environment | XAMPP หรือ Laragon (Apache+PHP+MySQL) | **รอ Module 0 ตรวจสอบเครื่องจริงก่อนสรุป** |
+| Dev Environment | XAMPP (ติดตั้งที่ `C:\xampp`) — Apache 2.4.58, PHP 8.2.12, MariaDB 10.4.32 | ยืนยันแล้ว (ตรวจสอบเครื่องจริงผ่าน Module 0) |
 
-**หมายเหตุ Module 0:** ต้องตรวจสอบเครื่องจริง (PHP version, MySQL version, Apache/Composer พร้อมใช้หรือไม่) ก่อนฟันธงเวอร์ชันที่ใช้จริง แล้วบันทึกผลไว้ในหัวข้อนี้ของไฟล์นี้ (แก้ไขตารางด้านบนให้ตรงกับของจริง)
+**หมายเหตุ Module 0 (อัปเดต 2026-07-13):** ตรวจเครื่องจริงเสร็จแล้ว — ติดตั้ง XAMPP (Apache 2.4.58 + PHP 8.2.12 + MariaDB 10.4.32) และ Composer 2.10.2 เรียบร้อย เพิ่ม `C:\xampp\php` เข้า System PATH แล้ว ตารางด้านบนอัปเดตให้ตรงกับของจริงแล้ว
 
 ---
 
