@@ -24,3 +24,21 @@ Commit: chore: initial project scaffold (ดู hash จริงจากคำ
 - Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
 - เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
 - หมายเหตุ: พบโฟลเดอร์ `calibration-tracking-system` แยกต่างหากบน Desktop ของผู้ใช้ ไม่ได้แตะต้อง เพราะ root โปรเจกต์นี้คือ `Calibration _system` เท่านั้น
+
+---
+
+## [2026-07-14] Module 1 — Database Design
+สถานะ: ผ่าน
+สิ่งที่ทำ:
+- ออกแบบ schema 5 ตารางตามหัวข้อ 4 ของ CLAUDE.md: `equipment`, `calibration_records`, `users` (มี field `role` enum รองรับ admin/technical_support/auditor/visitor), `notification_log`, `import_staging` (เก็บ raw_data เป็น JSON เพื่อรองรับ column mapping ที่ยังไม่ตัดสินใจใน Module 4)
+- เขียน migration แยกไฟล์ต่อตารางที่ `database/migrations/` (naming แบบ `YYYY_MM_DD_HHMMSS_description.sql` ตาม db-schema-convention skill) ใช้ `CREATE TABLE IF NOT EXISTS`, FK constraints, index บนคอลัมน์ที่ query บ่อย (due_date, row_status)
+- เขียน seed ข้อมูลทดสอบที่ `database/seeds/seed_test_data.sql` (users 3 คน, equipment 7 รายการ, calibration_records 6 รายการ — คละวันครบกำหนดทั้งใกล้ครบ/เกินกำหนด/ยังไม่ถึง เพื่อทดสอบ dashboard ในอนาคต)
+- สร้าง `config/database.php` (PDO connection + parse `.env` แบบไม่ใช้ library ภายนอก) และสคริปต์ `database/migrate.php` (สร้าง database อัตโนมัติถ้ายังไม่มี, track migration ที่ apply แล้วในตาราง `schema_migrations`, idempotent) และ `database/seed.php`
+- สร้าง `.env` จริงในเครื่อง (ไม่ commit, อยู่ใน .gitignore) ชี้ไปที่ MariaDB local (root, ไม่มีรหัสผ่าน ตามค่า default ของ XAMPP)
+- ทดสอบจริง: รัน `php database/migrate.php` สร้างตารางครบ 5 ตาราง + `schema_migrations`, รันซ้ำแล้ว skip ทุก migration (ยืนยัน idempotent), รัน `php database/seed.php` ได้ users=3, equipment=7, calibration_records=6, ตรวจ FK constraint ทำงานถูกต้อง
+Commit: feat: database schema and migrations (ดู hash จริงจากคำสั่ง `git log`)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้:
+- มีหน้า Login หรือไม่ → รอถามที่จุดหยุดทดสอบ 70% (หลัง Module 4) — ตาราง `users` ยังไม่มี field password/auth เพราะรอผลตัดสินใจนี้
+- Threshold วันแจ้งเตือนล่วงหน้า → รอถามก่อนเริ่ม Module 6 (ตาราง `notification_log` มี field `threshold_days` รองรับไว้แล้วแต่ยังไม่ fix ค่า)
+- Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
+- เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
