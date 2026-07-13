@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เพิ่ม/แก้ไขเครื่องมือ — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <nav>
+        <a href="equipment-list.html">รายการเครื่องมือ</a>
+        <a href="equipment-form.html">เพิ่มเครื่องมือใหม่</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2 id="formTitle">เพิ่มเครื่องมือใหม่</h2>
+        <div id="alertBox"></div>
+
+        <form id="equipmentForm">
+            <input type="hidden" id="equipmentId">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>รหัสเครื่องมือ *</label>
+                    <input type="text" id="equipment_code" required>
+                    <div class="field-error" id="err_equipment_code"></div>
+                </div>
+                <div class="form-field">
+                    <label>ชื่อเครื่องมือ *</label>
+                    <input type="text" id="name" required>
+                    <div class="field-error" id="err_name"></div>
+                </div>
+                <div class="form-field">
+                    <label>รุ่น</label>
+                    <input type="text" id="model">
+                    <div class="field-error" id="err_model"></div>
+                </div>
+                <div class="form-field">
+                    <label>ผู้ผลิต</label>
+                    <input type="text" id="manufacturer">
+                    <div class="field-error" id="err_manufacturer"></div>
+                </div>
+                <div class="form-field">
+                    <label>Serial Number</label>
+                    <input type="text" id="serial_number">
+                    <div class="field-error" id="err_serial_number"></div>
+                </div>
+                <div class="form-field">
+                    <label>Control Number</label>
+                    <input type="text" id="control_number">
+                    <div class="field-error" id="err_control_number"></div>
+                </div>
+                <div class="form-field">
+                    <label>สถานที่</label>
+                    <input type="text" id="location">
+                    <div class="field-error" id="err_location"></div>
+                </div>
+                <div class="form-field">
+                    <label>สถานะ</label>
+                    <select id="status">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="disposed">Disposed</option>
+                    </select>
+                    <div class="field-error" id="err_status"></div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button type="submit" class="btn">บันทึก</button>
+                <a class="btn btn-secondary" href="equipment-list.html">ยกเลิก</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/equipment-form.js"></script>
+</body>
+</html>

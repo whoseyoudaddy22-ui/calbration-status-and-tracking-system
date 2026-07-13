@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายละเอียดเครื่องมือ — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <nav>
+        <a href="equipment-list.html">รายการเครื่องมือ</a>
+        <a href="equipment-form.html">เพิ่มเครื่องมือใหม่</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div id="alertBox"></div>
+
+    <div class="card">
+        <div class="toolbar" style="justify-content: space-between;">
+            <h2 id="equipmentTitle">กำลังโหลด...</h2>
+            <a class="btn btn-secondary" id="editLink" href="#">แก้ไขข้อมูลเครื่องมือ</a>
+        </div>
+        <div id="equipmentDetail" class="muted">กำลังโหลด...</div>
+    </div>
+
+    <div class="card">
+        <div class="toolbar" style="justify-content: space-between;">
+            <h3>ประวัติการสอบเทียบ</h3>
+            <button class="btn" id="addRecordBtn">+ เพิ่มประวัติสอบเทียบ</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>วันที่สอบเทียบ</th>
+                    <th>วันครบกำหนด</th>
+                    <th>หน่วยงาน</th>
+                    <th>เลขที่ใบรับรอง</th>
+                    <th>ผลลัพธ์</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+                <tr><td colspan="6" class="muted">กำลังโหลด...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" id="recordFormCard" style="display: none;">
+        <h3 id="recordFormTitle">เพิ่มประวัติการสอบเทียบ</h3>
+        <form id="recordForm">
+            <input type="hidden" id="recordId">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>วันที่สอบเทียบ *</label>
+                    <input type="date" id="calibration_date" required>
+                    <div class="field-error" id="err_calibration_date"></div>
+                </div>
+                <div class="form-field">
+                    <label>วันครบกำหนด *</label>
+                    <input type="date" id="due_date" required>
+                    <div class="field-error" id="err_due_date"></div>
+                </div>
+                <div class="form-field">
+                    <label>หน่วยงานสอบเทียบ *</label>
+                    <input type="text" id="calibration_agency" required>
+                    <div class="field-error" id="err_calibration_agency"></div>
+                </div>
+                <div class="form-field">
+                    <label>เลขที่ใบรับรอง</label>
+                    <input type="text" id="certificate_no">
+                    <div class="field-error" id="err_certificate_no"></div>
+                </div>
+                <div class="form-field">
+                    <label>ผลลัพธ์ *</label>
+                    <select id="result" required>
+                        <option value="pass">Pass</option>
+                        <option value="fail">Fail</option>
+                        <option value="conditional">Conditional</option>
+                    </select>
+                    <div class="field-error" id="err_result"></div>
+                </div>
+                <div class="form-field full">
+                    <label>หมายเหตุ</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="toolbar">
+                <button type="submit" class="btn">บันทึก</button>
+                <button type="button" class="btn btn-secondary" id="cancelRecordBtn">ยกเลิก</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/equipment-detail.js"></script>
+</body>
+</html>

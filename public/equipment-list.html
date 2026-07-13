@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายการเครื่องมือ — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <nav>
+        <a href="equipment-list.html">รายการเครื่องมือ</a>
+        <a href="equipment-form.html">เพิ่มเครื่องมือใหม่</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="ค้นหา รหัส/ชื่อ/serial/control number">
+            <select id="statusFilter">
+                <option value="">สถานะทั้งหมด</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="disposed">Disposed</option>
+            </select>
+            <button class="btn" id="searchBtn">ค้นหา</button>
+            <a class="btn btn-secondary" href="equipment-form.html">+ เพิ่มเครื่องมือ</a>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>รหัสเครื่องมือ</th>
+                    <th>ชื่อ</th>
+                    <th>รุ่น</th>
+                    <th>Control No.</th>
+                    <th>สถานที่</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody id="equipmentTableBody">
+                <tr><td colspan="7" class="muted">กำลังโหลด...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/equipment-list.js"></script>
+</body>
+</html>

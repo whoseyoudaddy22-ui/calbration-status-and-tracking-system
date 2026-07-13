@@ -59,3 +59,23 @@ Commit: feat: core CRUD API (ดู hash จริงจากคำสั่ง
 - Threshold วันแจ้งเตือนล่วงหน้า → รอถามก่อนเริ่ม Module 6
 - Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
 - เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
+
+---
+
+## [2026-07-14] Module 3 — Frontend หลัก
+สถานะ: ผ่าน
+สิ่งที่ทำ:
+- สร้าง `public/assets/css/style.css` — สไตล์กลางใช้ร่วมทุกหน้า (สี badge ตามสถานะ equipment และผลสอบเทียบ, ฟอร์ม, ตาราง)
+- สร้าง `public/assets/js/api.js` — helper เรียก `fetch()` แบบเดียวกันทุกหน้า (GET/POST/PUT/DELETE) พร้อม parse error response
+- สร้างหน้า `equipment-list.html` (+ `equipment-list.js`) — ตารางรายการเครื่องมือ ค้นหา + filter สถานะ เรียก `GET /api/equipment`
+- สร้างหน้า `equipment-detail.html` (+ `equipment-detail.js`) — แสดงรายละเอียด equipment ตัวเดียว, แสดง/เพิ่ม/แก้ไข/ลบประวัติการสอบเทียบผ่านฟอร์ม inline ในหน้าเดียวกัน
+- สร้างหน้า `equipment-form.html` (+ `equipment-form.js`) — ฟอร์มเดียวใช้ทั้งเพิ่มใหม่ (POST) และแก้ไข (PUT ผ่าน query param `?id=`) พร้อมแสดง field error จาก server validation
+- แก้ `public/index.php` เพิ่มเงื่อนไขให้ PHP built-in server (`cli-server`) คืนค่า `false` เมื่อ path ที่ขอเป็นไฟล์ static ที่มีอยู่จริงและไม่ใช่ `/api/*` เพื่อให้เสิร์ฟ HTML/CSS/JS ได้ถูกต้อง (ไม่งั้น router จะ intercept ทุก request รวมถึงไฟล์ static)
+- ทดสอบ: JS ทุกไฟล์ผ่าน `node --check` (syntax valid), ทดสอบ data flow ผ่าน curl จำลองการเรียก API แบบเดียวกับหน้าเว็บ, และ **ผู้ใช้เปิดผ่านเบราว์เซอร์จริงทดสอบ flow ครบเอง** (ค้นหา, filter, ดูรายละเอียด, เพิ่ม/แก้ไขเครื่องมือ, เพิ่ม/แก้ไขประวัติสอบเทียบ) ยืนยันว่าทำงานถูกต้องทุกหน้า — หมายเหตุ: Claude ไม่สามารถ screenshot/คลิกเบราว์เซอร์จริงบนเครื่องนี้ได้เอง (Browser pane เป็น sandbox แยก เข้าถึง localhost ของเครื่องนี้ไม่ได้ และ Claude in Chrome extension ยังไม่ได้เชื่อมต่อ) จึงให้ผู้ใช้ตรวจสอบด้วยตนเองก่อน commit
+Commit: feat: main UI pages (ดู hash จริงจากคำสั่ง `git log`)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้:
+- มีหน้า Login หรือไม่ → รอถามที่จุดหยุดทดสอบ 70% (หลัง Module 4)
+- Threshold วันแจ้งเตือนล่วงหน้า → รอถามก่อนเริ่ม Module 6
+- Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
+- เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
+- แนะนำ: ติดตั้ง Claude in Chrome extension บนเครื่องนี้ (ถ้าต้องการให้ Claude ทดสอบ UI ผ่านเบราว์เซอร์จริงได้เองใน Module ถัดไป)

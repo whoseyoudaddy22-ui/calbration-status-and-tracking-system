@@ -1,5 +1,12 @@
 <?php
 
+if (PHP_SAPI === 'cli-server') {
+    $requestedPath = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+    if ($requestedPath !== '/' && !str_starts_with($requestedPath, '/api') && file_exists(__DIR__ . $requestedPath)) {
+        return false;
+    }
+}
+
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../src/services/Validator.php';
 require __DIR__ . '/../src/models/Equipment.php';
