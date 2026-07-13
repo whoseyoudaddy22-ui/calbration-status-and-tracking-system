@@ -42,3 +42,20 @@ Commit: feat: database schema and migrations (ดู hash จริงจาก�
 - Threshold วันแจ้งเตือนล่วงหน้า → รอถามก่อนเริ่ม Module 6 (ตาราง `notification_log` มี field `threshold_days` รองรับไว้แล้วแต่ยังไม่ fix ค่า)
 - Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
 - เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
+
+---
+
+## [2026-07-14] Module 2 — Backend Core (CRUD API)
+สถานะ: ผ่าน
+สิ่งที่ทำ:
+- เขียน `src/services/Validator.php` — fluent validator (required, maxLength, in, date, integer) reuse ได้ทั้งสอง controller
+- เขียน model `src/models/Equipment.php` (findAll พร้อม search/status filter, find, create, update, softDelete ผ่าน status=disposed ไม่ hard delete, codeExists กันรหัสซ้ำ) และ `src/models/CalibrationRecord.php` (findAll พร้อม filter by equipment_id, find, create, update, delete, equipmentExists กัน FK ผิด) — ทุก query ผ่าน PDO prepared statement
+- เขียน controller `src/controllers/EquipmentController.php` และ `src/controllers/CalibrationRecordController.php` — validate input ก่อนเรียก model ทุกครั้ง ตอบกลับ JSON รูปแบบเดียวกัน `{success, data|error}` พร้อม HTTP status code ที่เหมาะสม (200/201/400/404/405)
+- เขียน router เบาๆ ที่ `public/index.php` (ไม่ใช้ framework) แมป method+path เป็น REST endpoint: `/api/equipment` และ `/api/calibration-records` (GET list/detail, POST, PUT, DELETE) จับ Throwable ที่ระดับบนสุดตอบ 500 โดยไม่ dump stack trace
+- ทดสอบจริงด้วย PHP built-in server (`php -S localhost:8000 -t public public/index.php`) + curl ครบทุก endpoint: GET list/filter (search, status, equipment_id), GET by id (รวม 404), POST สร้างสำเร็จ, POST validation reject (required field ขาด, enum ผิด, รหัสซ้ำ, equipment_id ไม่มีจริง, รูปแบบวันที่ผิด), PUT update, DELETE (soft delete สำหรับ equipment / hard delete สำหรับ calibration_records) — ผ่านทุกกรณี แล้วลบข้อมูลทดสอบออก ยืนยันจำนวนแถวกลับเป็นค่าเดิมจาก seed (equipment=7, calibration_records=6)
+Commit: feat: core CRUD API (ดู hash จริงจากคำสั่ง `git log`)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้:
+- มีหน้า Login หรือไม่ → รอถามที่จุดหยุดทดสอบ 70% (หลัง Module 4) — API ตอนนี้ยังไม่มี authentication/authorization layer เพราะรอผลตัดสินใจนี้
+- Threshold วันแจ้งเตือนล่วงหน้า → รอถามก่อนเริ่ม Module 6
+- Column mapping ของไฟล์ Excel/CSV ที่จะ import จริง → รอถามก่อนเริ่ม Module 4
+- เวลาที่พร้อมผูก remote GitHub → รอถามก่อน Module 8
