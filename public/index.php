@@ -11,6 +11,7 @@ require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../src/services/Validator.php';
 require __DIR__ . '/../src/services/ExcelImportService.php';
+require __DIR__ . '/../src/services/ImportMappingService.php';
 require __DIR__ . '/../src/models/Equipment.php';
 require __DIR__ . '/../src/models/CalibrationRecord.php';
 require __DIR__ . '/../src/models/ImportStaging.php';
@@ -74,13 +75,20 @@ try {
     }
 
     if (($segments[0] ?? '') === 'import') {
-        $controller = new ImportController(new ExcelImportService(), new ImportStaging($pdo));
+        $controller = new ImportController(
+            new ExcelImportService(),
+            new ImportMappingService(),
+            new ImportStaging($pdo),
+            new Equipment($pdo),
+            new CalibrationRecord($pdo)
+        );
         $action = $segments[1] ?? null;
 
         $result = match (true) {
             $method === 'POST' && $action === 'upload' => $controller->upload($_FILES),
             $method === 'GET' && $action === 'staging' => $controller->staging(),
             $method === 'DELETE' && $action === 'staging' => $controller->clearStaging(),
+            $method === 'POST' && $action === 'commit' => $controller->commit(),
             default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
         };
 

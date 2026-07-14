@@ -28,14 +28,17 @@
 
         <div class="toolbar">
             <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
-            <button class="btn" id="uploadBtn">อัปโหลดและนำเข้า</button>
-            <button class="btn btn-danger" id="clearBtn">ล้างข้อมูลที่พักไว้ทั้งหมด</button>
+            <button class="btn" id="uploadBtn">อัปโหลดและตรวจสอบ</button>
         </div>
     </div>
 
     <div class="card">
-        <h2>ตัวอย่างข้อมูลที่พักไว้ (import_staging)</h2>
+        <h2>ตรวจสอบก่อนยืนยันนำเข้า (import_staging)</h2>
         <p class="muted" id="stagingSummary">กำลังโหลด...</p>
+        <div class="toolbar">
+            <button class="btn" id="commitBtn">ยืนยันนำเข้าแถวที่ถูกต้อง</button>
+            <button class="btn btn-danger" id="clearBtn">ล้างข้อมูลที่พักไว้ทั้งหมด</button>
+        </div>
         <div style="overflow-x:auto">
             <table>
                 <thead id="stagingTableHead"></thead>

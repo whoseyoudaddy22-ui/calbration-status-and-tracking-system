@@ -94,6 +94,15 @@ class Equipment
         return $stmt->execute(['id' => $id]);
     }
 
+    public function findByCode(string $code): ?array
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM equipment WHERE equipment_code = :code');
+        $stmt->execute(['code' => $code]);
+        $row = $stmt->fetch();
+
+        return $row ?: null;
+    }
+
     public function codeExists(string $code, ?int $excludeId = null): bool
     {
         $sql = 'SELECT COUNT(*) FROM equipment WHERE equipment_code = :code';
