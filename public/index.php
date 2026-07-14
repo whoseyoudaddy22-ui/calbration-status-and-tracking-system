@@ -7,6 +7,12 @@ if (PHP_SAPI === 'cli-server') {
     }
 }
 
+$requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if ($requestPath === '/') {
+    header('Location: /login.html');
+    exit;
+}
+
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../src/services/Validator.php';
