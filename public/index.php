@@ -16,10 +16,14 @@ require __DIR__ . '/../src/models/Equipment.php';
 require __DIR__ . '/../src/models/CalibrationRecord.php';
 require __DIR__ . '/../src/models/ImportStaging.php';
 require __DIR__ . '/../src/models/DashboardStats.php';
+require __DIR__ . '/../src/models/NotificationLog.php';
+require __DIR__ . '/../src/services/LineMessagingService.php';
+require __DIR__ . '/../src/services/NotificationService.php';
 require __DIR__ . '/../src/controllers/EquipmentController.php';
 require __DIR__ . '/../src/controllers/CalibrationRecordController.php';
 require __DIR__ . '/../src/controllers/ImportController.php';
 require __DIR__ . '/../src/controllers/DashboardController.php';
+require __DIR__ . '/../src/controllers/NotificationController.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -102,6 +106,25 @@ try {
 
         $result = match (true) {
             $method === 'GET' => $controller->summary(),
+            default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+        };
+
+        respond($result['status'], $result['body']);
+    }
+
+    if (($segments[0] ?? '') === 'notifications') {
+        $notificationLog = new NotificationLog($pdo);
+        $lineMessagingService = new LineMessagingService();
+        $controller = new NotificationController(
+            new NotificationService($pdo, $notificationLog, $lineMessagingService),
+            $notificationLog,
+            $lineMessagingService
+        );
+        $action = $segments[1] ?? null;
+
+        $result = match (true) {
+            $method === 'POST' && $action === 'run' => $controller->run(),
+            $method === 'GET' && $action === 'log' => $controller->log(),
             default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
         };
 

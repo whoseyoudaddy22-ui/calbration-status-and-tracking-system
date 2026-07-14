@@ -13,6 +13,7 @@ class DashboardController
             'equipment_by_status' => $this->stats->equipmentByStatus(),
             'calibration_due' => $this->stats->calibrationDueBreakdown(),
             'calibration_result' => $this->stats->calibrationResultBreakdown(),
+            'due_list' => $this->stats->dueList(),
         ]]];
     }
 }

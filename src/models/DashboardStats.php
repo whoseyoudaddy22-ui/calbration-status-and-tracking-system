@@ -68,6 +68,53 @@ class DashboardStats
         return $counts;
     }
 
+    /**
+     * Equipment needing attention (due soon or overdue) for the in-app dashboard
+     * alert list — independent of the LINE push job's own notification_log dedup.
+     */
+    public function dueList(): array
+    {
+        $sql = "
+            SELECT
+                e.id AS equipment_id,
+                e.equipment_code,
+                e.name,
+                (SELECT cr.due_date FROM calibration_records cr WHERE cr.equipment_id = e.id ORDER BY cr.due_date DESC, cr.id DESC LIMIT 1) AS due_date
+            FROM equipment e
+            WHERE e.status != 'disposed'
+        ";
+
+        $stmt = $this->pdo->query($sql);
+        $rows = $stmt->fetchAll();
+
+        $today = new DateTimeImmutable('today');
+        $dueSoonCutoff = $today->modify('+' . self::DUE_SOON_DAYS . ' days');
+        $result = [];
+
+        foreach ($rows as $row) {
+            if ($row['due_date'] === null) {
+                continue;
+            }
+
+            $dueDate = new DateTimeImmutable($row['due_date']);
+            if ($dueDate > $dueSoonCutoff) {
+                continue;
+            }
+
+            $result[] = [
+                'equipment_code' => $row['equipment_code'],
+                'name' => $row['name'],
+                'due_date' => $row['due_date'],
+                'days_remaining' => (int) $today->diff($dueDate)->format('%r%a'),
+                'status' => $dueDate < $today ? 'overdue' : 'due_soon',
+            ];
+        }
+
+        usort($result, static fn ($a, $b) => $a['days_remaining'] <=> $b['days_remaining']);
+
+        return $result;
+    }
+
     public function totals(): array
     {
         return [

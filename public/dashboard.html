@@ -105,6 +105,36 @@
             <div class="chart-canvas-wrap"><canvas id="calibrationResultChart"></canvas></div>
         </div>
     </div>
+
+    <div class="card">
+        <h2>เครื่องมือที่ต้องติดตาม (เกินกำหนด / ใกล้ครบกำหนดภายใน 30 วัน)</h2>
+        <table>
+            <thead>
+                <tr><th>รหัสเครื่องมือ</th><th>ชื่อ</th><th>ครบกำหนด</th><th>เหลือ (วัน)</th><th>สถานะ</th></tr>
+            </thead>
+            <tbody id="dueListBody">
+                <tr><td colspan="5" class="muted">กำลังโหลด...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>การแจ้งเตือนผ่าน LINE</h2>
+        <p class="muted" id="lineConfigStatus"></p>
+        <div class="toolbar">
+            <button class="btn" id="runNotifyBtn">ตรวจสอบและส่งแจ้งเตือนตอนนี้</button>
+        </div>
+        <div id="notifyResultBox"></div>
+        <h3>ประวัติการแจ้งเตือนล่าสุด</h3>
+        <table>
+            <thead>
+                <tr><th>วันที่ส่ง</th><th>รหัสเครื่องมือ</th><th>ชื่อ</th><th>Threshold (วัน)</th><th>ช่องทาง</th></tr>
+            </thead>
+            <tbody id="notifyLogBody">
+                <tr><td colspan="5" class="muted">กำลังโหลด...</td></tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <script src="assets/vendor/chartjs/chart.umd.min.js"></script>
