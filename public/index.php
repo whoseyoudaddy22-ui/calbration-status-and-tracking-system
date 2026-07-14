@@ -7,12 +7,16 @@ if (PHP_SAPI === 'cli-server') {
     }
 }
 
+require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../src/services/Validator.php';
+require __DIR__ . '/../src/services/ExcelImportService.php';
 require __DIR__ . '/../src/models/Equipment.php';
 require __DIR__ . '/../src/models/CalibrationRecord.php';
+require __DIR__ . '/../src/models/ImportStaging.php';
 require __DIR__ . '/../src/controllers/EquipmentController.php';
 require __DIR__ . '/../src/controllers/CalibrationRecordController.php';
+require __DIR__ . '/../src/controllers/ImportController.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -63,6 +67,20 @@ try {
             $method === 'POST' && $id === null => $controller->store($input),
             $method === 'PUT' && $id !== null => $controller->update($id, $input),
             $method === 'DELETE' && $id !== null => $controller->destroy($id),
+            default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+        };
+
+        respond($result['status'], $result['body']);
+    }
+
+    if (($segments[0] ?? '') === 'import') {
+        $controller = new ImportController(new ExcelImportService(), new ImportStaging($pdo));
+        $action = $segments[1] ?? null;
+
+        $result = match (true) {
+            $method === 'POST' && $action === 'upload' => $controller->upload($_FILES),
+            $method === 'GET' && $action === 'staging' => $controller->staging(),
+            $method === 'DELETE' && $action === 'staging' => $controller->clearStaging(),
             default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
         };
 

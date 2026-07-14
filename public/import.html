@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>นำเข้าข้อมูล Excel/CSV — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="topbar">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <nav>
+        <a href="equipment-list.html">รายการเครื่องมือ</a>
+        <a href="equipment-form.html">เพิ่มเครื่องมือใหม่</a>
+        <a href="import.html">นำเข้าข้อมูล</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>นำเข้าไฟล์ Excel/CSV</h2>
+        <p class="muted">
+            ขั้นตอนนี้จะอ่านไฟล์และเก็บข้อมูลดิบทุกคอลัมน์ลงตารางพักข้อมูล (import_staging) ตามที่มีในไฟล์จริง
+            ยังไม่แปลงเป็นข้อมูลเครื่องมือ/ประวัติการสอบเทียบ เนื่องจากยังไม่ได้กำหนด column mapping
+        </p>
+
+        <div id="alertBox"></div>
+
+        <div class="toolbar">
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
+            <button class="btn" id="uploadBtn">อัปโหลดและนำเข้า</button>
+            <button class="btn btn-danger" id="clearBtn">ล้างข้อมูลที่พักไว้ทั้งหมด</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>ตัวอย่างข้อมูลที่พักไว้ (import_staging)</h2>
+        <p class="muted" id="stagingSummary">กำลังโหลด...</p>
+        <div style="overflow-x:auto">
+            <table>
+                <thead id="stagingTableHead"></thead>
+                <tbody id="stagingTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/import.js"></script>
+</body>
+</html>
