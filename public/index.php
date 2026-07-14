@@ -15,9 +15,11 @@ require __DIR__ . '/../src/services/ImportMappingService.php';
 require __DIR__ . '/../src/models/Equipment.php';
 require __DIR__ . '/../src/models/CalibrationRecord.php';
 require __DIR__ . '/../src/models/ImportStaging.php';
+require __DIR__ . '/../src/models/DashboardStats.php';
 require __DIR__ . '/../src/controllers/EquipmentController.php';
 require __DIR__ . '/../src/controllers/CalibrationRecordController.php';
 require __DIR__ . '/../src/controllers/ImportController.php';
+require __DIR__ . '/../src/controllers/DashboardController.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -89,6 +91,17 @@ try {
             $method === 'GET' && $action === 'staging' => $controller->staging(),
             $method === 'DELETE' && $action === 'staging' => $controller->clearStaging(),
             $method === 'POST' && $action === 'commit' => $controller->commit(),
+            default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+        };
+
+        respond($result['status'], $result['body']);
+    }
+
+    if (($segments[0] ?? '') === 'dashboard' && ($segments[1] ?? '') === 'summary') {
+        $controller = new DashboardController(new DashboardStats($pdo));
+
+        $result = match (true) {
+            $method === 'GET' => $controller->summary(),
             default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
         };
 

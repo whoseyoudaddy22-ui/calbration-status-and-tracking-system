@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 16px 20px;
+}
+.stat-card .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+.stat-card .stat-label {
+    font-size: 13px;
+    color: var(--color-muted);
+    margin-top: 4px;
+}
+.stat-card.overdue .stat-value { color: var(--result-fail-text); }
+.stat-card.due-soon .stat-value { color: var(--result-conditional-text); }
+.stat-card.ok .stat-value { color: var(--result-pass-text); }
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.chart-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 20px;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+}
+.chart-card h2 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+.chart-canvas-wrap {
+    position: relative;
+    flex: 1;
+}
+@media (max-width: 900px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="equipment-list.html">รายการเครื่องมือ</a>
+        <a href="equipment-form.html">เพิ่มเครื่องมือใหม่</a>
+        <a href="import.html">นำเข้าข้อมูล</a>
+    </nav>
+</div>
+
+<div class="container">
+    <div id="alertBox"></div>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="statTotalEquipment">-</div>
+            <div class="stat-label">เครื่องมือทั้งหมด</div>
+        </div>
+        <div class="stat-card overdue">
+            <div class="stat-value" id="statOverdue">-</div>
+            <div class="stat-label">เกินกำหนดสอบเทียบ</div>
+        </div>
+        <div class="stat-card due-soon">
+            <div class="stat-value" id="statDueSoon">-</div>
+            <div class="stat-label">ใกล้ครบกำหนด (30 วัน)</div>
+        </div>
+        <div class="stat-card ok">
+            <div class="stat-value" id="statOk">-</div>
+            <div class="stat-label">ปกติ</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h2>สถานะเครื่องมือ</h2>
+            <div class="chart-canvas-wrap"><canvas id="equipmentStatusChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h2>สถานะการครบกำหนดสอบเทียบ</h2>
+            <div class="chart-canvas-wrap"><canvas id="calibrationDueChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h2>ผลการสอบเทียบสะสม</h2>
+            <div class="chart-canvas-wrap"><canvas id="calibrationResultChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="assets/js/chart-theme.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>
