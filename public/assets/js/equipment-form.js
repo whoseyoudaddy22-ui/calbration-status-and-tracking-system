@@ -67,6 +67,8 @@ form.addEventListener('submit', async (e) => {
     window.location.href = `equipment-detail.html?id=${res.data.id}`;
 });
 
-if (editId) {
-    loadForEdit();
-}
+guardAuth().then((user) => {
+    if (user && editId) {
+        loadForEdit();
+    }
+});

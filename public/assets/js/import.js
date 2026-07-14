@@ -122,4 +122,8 @@ commitBtn.addEventListener('click', async () => {
     }
 });
 
-loadStaging();
+guardAuth().then((user) => {
+    if (user) {
+        loadStaging();
+    }
+});

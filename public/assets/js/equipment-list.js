@@ -60,4 +60,8 @@ searchInput.addEventListener('keydown', (e) => {
 });
 statusFilter.addEventListener('change', loadEquipment);
 
-loadEquipment();
+guardAuth().then((user) => {
+    if (user) {
+        loadEquipment();
+    }
+});

@@ -17,6 +17,7 @@ require __DIR__ . '/../src/models/CalibrationRecord.php';
 require __DIR__ . '/../src/models/ImportStaging.php';
 require __DIR__ . '/../src/models/DashboardStats.php';
 require __DIR__ . '/../src/models/NotificationLog.php';
+require __DIR__ . '/../src/models/User.php';
 require __DIR__ . '/../src/services/LineMessagingService.php';
 require __DIR__ . '/../src/services/NotificationService.php';
 require __DIR__ . '/../src/controllers/EquipmentController.php';
@@ -24,7 +25,9 @@ require __DIR__ . '/../src/controllers/CalibrationRecordController.php';
 require __DIR__ . '/../src/controllers/ImportController.php';
 require __DIR__ . '/../src/controllers/DashboardController.php';
 require __DIR__ . '/../src/controllers/NotificationController.php';
+require __DIR__ . '/../src/controllers/AuthController.php';
 
+session_start();
 header('Content-Type: application/json; charset=utf-8');
 
 function respond(int $status, array $body): void
@@ -46,6 +49,24 @@ try {
     if (in_array($method, ['POST', 'PUT'], true)) {
         $raw = file_get_contents('php://input');
         $input = json_decode($raw, true) ?? [];
+    }
+
+    if (($segments[0] ?? '') === 'auth') {
+        $controller = new AuthController(new User($pdo));
+        $action = $segments[1] ?? null;
+
+        $result = match (true) {
+            $method === 'POST' && $action === 'login' => $controller->login($input),
+            $method === 'POST' && $action === 'logout' => $controller->logout(),
+            $method === 'GET' && $action === 'me' => $controller->me(),
+            default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+        };
+
+        respond($result['status'], $result['body']);
+    }
+
+    if (!isset($_SESSION['user_id'])) {
+        respond(401, ['success' => false, 'error' => 'Authentication required']);
     }
 
     if (($segments[0] ?? '') === 'equipment') {

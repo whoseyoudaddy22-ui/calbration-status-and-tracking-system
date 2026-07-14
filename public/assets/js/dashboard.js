@@ -126,5 +126,9 @@ async function loadDashboard() {
 document.getElementById('lineConfigStatus').textContent =
     'กด "ตรวจสอบและส่งแจ้งเตือนตอนนี้" เพื่อรันการตรวจสอบ (ถ้ายังไม่ได้ตั้งค่า LINE_CHANNEL_ACCESS_TOKEN/LINE_TARGET_ID ใน .env ระบบจะแจ้งผลว่าส่งไม่สำเร็จ)';
 
-loadDashboard();
-loadNotificationLog();
+guardAuth().then((user) => {
+    if (user) {
+        loadDashboard();
+        loadNotificationLog();
+    }
+});

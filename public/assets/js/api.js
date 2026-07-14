@@ -23,6 +23,36 @@ const Api = (() => {
     };
 })();
 
+/**
+ * Every protected page calls this once on load. Redirects to login.html when
+ * there's no valid session; otherwise fills in the topbar user label and wires
+ * the logout link.
+ */
+async function guardAuth() {
+    const res = await Api.get('/auth/me');
+
+    if (!res.success) {
+        window.location.href = 'login.html';
+        return null;
+    }
+
+    const label = document.getElementById('currentUserLabel');
+    if (label) {
+        label.textContent = `${res.data.full_name} (${res.data.role})`;
+    }
+
+    const logoutLink = document.getElementById('logoutLink');
+    if (logoutLink) {
+        logoutLink.addEventListener('click', async (e) => {
+            e.preventDefault();
+            await Api.post('/auth/logout');
+            window.location.href = 'login.html';
+        });
+    }
+
+    return res.data;
+}
+
 function formatFieldErrors(error) {
     if (typeof error === 'string') {
         return error;

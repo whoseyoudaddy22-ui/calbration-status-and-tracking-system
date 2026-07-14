@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบ — Calibration Tracking System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+.login-card {
+    width: 100%;
+    max-width: 360px;
+}
+.login-card h1 {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.form-field {
+    margin-bottom: 16px;
+}
+.form-field input {
+    width: 100%;
+}
+</style>
+</head>
+<body>
+<div class="card login-card">
+    <h1>ระบบติดตามสถานะการสอบเทียบเครื่องมือ</h1>
+    <div id="alertBox"></div>
+    <form id="loginForm">
+        <div class="form-field">
+            <label for="username">ชื่อผู้ใช้</label>
+            <input type="text" id="username" required>
+        </div>
+        <div class="form-field">
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%">เข้าสู่ระบบ</button>
+    </form>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

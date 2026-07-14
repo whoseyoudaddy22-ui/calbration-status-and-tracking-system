@@ -166,9 +166,15 @@ recordForm.addEventListener('submit', async (e) => {
     loadRecords();
 });
 
-if (!equipmentId) {
-    alertBox.innerHTML = `<div class="alert alert-error">ไม่พบรหัสเครื่องมือใน URL</div>`;
-} else {
-    loadEquipment();
-    loadRecords();
-}
+guardAuth().then((user) => {
+    if (!user) {
+        return;
+    }
+
+    if (!equipmentId) {
+        alertBox.innerHTML = `<div class="alert alert-error">ไม่พบรหัสเครื่องมือใน URL</div>`;
+    } else {
+        loadEquipment();
+        loadRecords();
+    }
+});
