@@ -96,3 +96,14 @@ Git: local commits ทั้งหมด 5 ตัว ล่าสุดคือ
 - Threshold วันแจ้งเตือนล่วงหน้า (เช่น 30/15/7 วัน) → รอถามก่อนเริ่ม Module 6
 - เวลาที่พร้อมผูก remote GitHub และยืนยัน auth → รอถามก่อน Module 8
 Session ถัดไป: เริ่มจากถามผู้ใช้เรื่อง column mapping ก่อนเริ่ม Module 4 (Import Excel/CSV) ตามกติกาข้อ 5 ของ CLAUDE.md
+
+## [2026-07-14] Module 4-8 — Import/Dashboard/Notifications/Login/Final Push
+สถานะ: ผ่านทั้งหมด — โปรเจกต์ครบทุก Module ใน WBS แล้ว
+สิ่งที่ทำ:
+- **Module 4 (Import Excel/CSV)**: ยืนยัน column mapping จริงจากภาพใบรับรองสอบเทียบที่ผู้ใช้ส่งมา (TKC Progress) → สร้าง mockup ไฟล์ Excel (`database/seeds/calibration_import_mockup.xlsx`, ข้อมูลสมมติทั้งหมด) แทนไฟล์จริงที่เป็นความลับบริษัท → เขียน `ImportMappingService` validate ทีละแถว → เพิ่ม endpoint `/api/import/commit` ย้ายเฉพาะแถวถูกต้องเข้า `equipment`/`calibration_records` จริง (find-or-create ตาม control number กันข้อมูลซ้ำ)
+- **Module 5 (Dashboard)**: เก็บ Chart.js v4.5.1 ไว้ในโปรเจกต์ (ไม่ใช้ CDN ตามที่ผู้ใช้เลือก), สร้าง `DashboardStats` รวมสรุปสถานะเครื่องมือ/การครบกำหนด/ผลสอบเทียบ, หน้า `dashboard.html` พร้อมกราฟ 3 ชุด
+- **Module 6 (แจ้งเตือน)**: threshold 30/15/7 วัน (ยืนยันกับผู้ใช้แล้ว), ส่งครั้งเดียวต่อรอบสอบเทียบ (ผูกกับ calibration_record_id), ส่งไปยัง LINE group เดียวผ่าน LINE Messaging API (`LineMessagingService`), ทริกเกอร์ผ่าน `POST /api/notifications/run` + Windows Task Scheduler, เพิ่มรายการ "เครื่องมือที่ต้องติดตาม" ในหน้า Dashboard ด้วย
+- **Module 7 (Login & Role)**: ผู้ใช้ยืนยันต้องการ login แบบง่าย + บังคับทันทีทุกหน้า/API, เพิ่ม `password_hash` เข้าตาราง `users`, สร้าง session-based auth (`AuthController`, `guardAuth()` ฝั่ง frontend), หน้า `login.html`
+- **Module 8 (Final Push)**: เขียน `README.md`, รัน full-system smoke test ผ่าน curl ครบทุก endpoint (auth, CRUD, import, dashboard, notifications, logout) ผ่านหมด, ผูก remote `origin` เข้ากับ `https://github.com/whoseyoudaddy22-ui/calbration-status-and-tracking-system` และ push local `master` → remote `main` สำเร็จ (13 commits)
+Commit: ดูรายการเต็มด้วย `git log` (ล่าสุดคือ `docs: add project README`)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มี — WBS ครบทุก Module แล้ว งานคงเหลือคือ maintenance/feature เพิ่มเติมตามที่ผู้ใช้ร้องขอในอนาคต (เช่น ตั้งค่า LINE_CHANNEL_ACCESS_TOKEN/LINE_TARGET_ID จริง, ตั้ง Windows Task Scheduler จริง, เปลี่ยนรหัสผ่านทดสอบก่อนใช้งานจริง)
