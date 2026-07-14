@@ -107,3 +107,9 @@ Session ถัดไป: เริ่มจากถามผู้ใช้เ�
 - **Module 8 (Final Push)**: เขียน `README.md`, รัน full-system smoke test ผ่าน curl ครบทุก endpoint (auth, CRUD, import, dashboard, notifications, logout) ผ่านหมด, ผูก remote `origin` เข้ากับ `https://github.com/whoseyoudaddy22-ui/calbration-status-and-tracking-system` และ push local `master` → remote `main` สำเร็จ (13 commits)
 Commit: ดูรายการเต็มด้วย `git log` (ล่าสุดคือ `docs: add project README`)
 สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มี — WBS ครบทุก Module แล้ว งานคงเหลือคือ maintenance/feature เพิ่มเติมตามที่ผู้ใช้ร้องขอในอนาคต (เช่น ตั้งค่า LINE_CHANNEL_ACCESS_TOKEN/LINE_TARGET_ID จริง, ตั้ง Windows Task Scheduler จริง, เปลี่ยนรหัสผ่านทดสอบก่อนใช้งานจริง)
+
+## [2026-07-14] Post-Module 8 — เพิ่ม redirect หน้าแรก
+สถานะ: ผ่าน
+สิ่งที่ทำ: เพิ่ม redirect จาก `/` ไปหน้า `/login.html` อัตโนมัติ (ก่อนหน้านี้เข้า root แล้วไม่มีอะไรแสดง) ทดสอบผ่าน curl และเบราว์เซอร์แล้ว
+Commit: `fix: redirect root path to login page` (push แล้ว)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มี — พักงานตามคำขอผู้ใช้ กลับมาทำต่อได้ตามปกติ สถานะโปรเจกต์ทั้งหมดอยู่ใน git + README.md + PROGRESS.md แล้ว
