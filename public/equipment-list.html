@@ -7,17 +7,22 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="mobile-topbar">
+    <button type="button" class="nav-toggle" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    <div class="brand-title">Calibration Tracking</div>
+</div>
 <div class="app-shell">
+<div class="sidebar-overlay"></div>
 <aside class="sidebar">
     <div class="sidebar-brand">
         <div class="brand-title">Calibration Tracking</div>
         <div class="brand-sub">ระบบติดตามสถานะการสอบเทียบเครื่องมือ</div>
     </div>
     <nav class="sidebar-nav">
-        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>Dashboard</a>
-        <a href="equipment-list.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>รายการเครื่องมือ</a>
-        <a href="equipment-form.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="18"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>เพิ่มเครื่องมือใหม่</a>
-        <a href="import.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 0 1 15.7 8h1.6a4.5 4.5 0 0 1 .9 8.9"></path><path d="M12 12v9"></path><path d="m16 16-4-4-4 4"></path></svg>นำเข้าข้อมูล</a>
+        <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg><span class="nav-label">Dashboard</span></a>
+        <a href="equipment-list.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg><span class="nav-label">รายการเครื่องมือ</span></a>
+        <a href="equipment-form.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="18"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg><span class="nav-label">เพิ่มเครื่องมือใหม่</span></a>
+        <a href="import.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 0 1 15.7 8h1.6a4.5 4.5 0 0 1 .9 8.9"></path><path d="M12 12v9"></path><path d="m16 16-4-4-4 4"></path></svg><span class="nav-label">นำเข้าข้อมูล</span></a>
     </nav>
     <div class="sidebar-user">
         <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
@@ -48,6 +53,7 @@
 
         <div id="alertBox"></div>
 
+        <div class="table-scroll">
         <table>
             <thead>
                 <tr>
@@ -64,12 +70,14 @@
                 <tr><td colspan="7" class="muted">กำลังโหลด...</td></tr>
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 </main>
 </div>
 
 <script src="assets/js/api.js"></script>
+<script src="assets/js/nav-toggle.js"></script>
 <script src="assets/js/equipment-list.js"></script>
 </body>
 </html>
