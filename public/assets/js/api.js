@@ -41,6 +41,10 @@ async function guardAuth() {
         label.textContent = `${res.data.full_name} (${res.data.role})`;
     }
 
+    if (res.data.role !== 'admin') {
+        document.querySelectorAll('.admin-only').forEach((el) => (el.style.display = 'none'));
+    }
+
     const logoutLink = document.getElementById('logoutLink');
     if (logoutLink) {
         logoutLink.addEventListener('click', async (e) => {

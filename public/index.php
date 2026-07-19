@@ -32,6 +32,7 @@ require __DIR__ . '/../src/controllers/ImportController.php';
 require __DIR__ . '/../src/controllers/DashboardController.php';
 require __DIR__ . '/../src/controllers/NotificationController.php';
 require __DIR__ . '/../src/controllers/AuthController.php';
+require __DIR__ . '/../src/controllers/UserController.php';
 
 session_start();
 header('Content-Type: application/json; charset=utf-8');
@@ -133,6 +134,26 @@ try {
 
         $result = match (true) {
             $method === 'GET' => $controller->summary(),
+            default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+        };
+
+        respond($result['status'], $result['body']);
+    }
+
+    if (($segments[0] ?? '') === 'users') {
+        if (($_SESSION['role'] ?? '') !== 'admin') {
+            respond(403, ['success' => false, 'error' => 'Admin role required']);
+        }
+
+        $controller = new UserController(new User($pdo));
+        $id = isset($segments[1]) ? (int) $segments[1] : null;
+
+        $result = match (true) {
+            $method === 'GET' && $id === null => $controller->index(),
+            $method === 'GET' && $id !== null => $controller->show($id),
+            $method === 'POST' && $id === null => $controller->store($input),
+            $method === 'PUT' && $id !== null => $controller->update($id, $input),
+            $method === 'DELETE' && $id !== null => $controller->destroy($id),
             default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
         };
 
