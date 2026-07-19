@@ -113,3 +113,38 @@ Commit: ดูรายการเต็มด้วย `git log` (ล่าส
 สิ่งที่ทำ: เพิ่ม redirect จาก `/` ไปหน้า `/login.html` อัตโนมัติ (ก่อนหน้านี้เข้า root แล้วไม่มีอะไรแสดง) ทดสอบผ่าน curl และเบราว์เซอร์แล้ว
 Commit: `fix: redirect root path to login page` (push แล้ว)
 สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มี — พักงานตามคำขอผู้ใช้ กลับมาทำต่อได้ตามปกติ สถานะโปรเจกต์ทั้งหมดอยู่ใน git + README.md + PROGRESS.md แล้ว
+
+---
+
+## [2026-07-18] Post-Module 8 — UI redesign (sidebar, Blueprint theme, responsive)
+สถานะ: ผ่าน
+สิ่งที่ทำ:
+- เปิด environment ทดสอบจริง: MariaDB (XAMPP) + PHP built-in server (`php -S localhost:8000 -t public public/index.php`), ทดสอบ login ครบทั้ง 3 seed user (`admin1`/`support1`/`support2`, รหัสผ่านทดสอบ `Password123!`) ผ่าน role admin และ technical_support
+- **รอบที่ 1 — Sidebar redesign**: เปลี่ยนจาก topbar แนวนอนเป็น sidebar ซ้ายคงที่ (โลโก้/เมนู/user info), page-header พร้อมปุ่ม primary action มุมขวาบน, ปุ่มแก้ไข/ลบในตารางเป็น icon-only, zebra stripe ตาราง — อ้างอิงแนวคิดจาก skill `ui-design-system` (ของโปรเจกต์อื่น) แต่ไม่เพิ่ม React/Tailwind/shadcn ตามที่ยืนยันกับผู้ใช้ (ยังเป็น vanilla CSS/JS) — ผู้ใช้รู้สึกว่าดีไซน์นี้ยังดูเหมือนอีกโปรเจกต์เกินไป
+- ออกแบบ 3 ทางเลือกธีมใหม่ (Blueprint / Workshop / Signal) เป็น mockup ใน Artifact ให้ผู้ใช้เลือก — ผู้ใช้เลือกแบบ **A: Blueprint** (โทนกระดาษเขียนแบบวิศวกรรม, สีน้ำเงินเหล็กเดียว, ตัวเลข/รหัส monospace, ขีดมุมการ์ดแบบ crop-mark)
+- **รอบที่ 2 — Blueprint theme**: ปรับ color tokens ทั้งหมดใน `style.css` (พื้นหลังฟ้าเทาอ่อน, sidebar พื้นขาว, accent น้ำเงินเหล็ก `#2b6f8e`), เพิ่มลายกริดจางๆ หลังเนื้อหา, crop-mark บนการ์ด/stat-card, เปลี่ยนตัวเลข/รหัส/วันที่ในตารางเป็น monospace, ปรับสีกราฟ Chart.js (`chart-theme.js`) ให้หม่นลงตามธีม, ปรับหน้า login ให้เข้าธีมเดียวกัน
+- **รอบที่ 3 — Responsive**: เพิ่มระบบ responsive 3 ระดับใน `style.css` + ไฟล์ใหม่ `assets/js/nav-toggle.js`:
+  - Desktop (>1024px): sidebar เต็ม 240px
+  - Tablet/iPad (641–1024px): sidebar ยุบเหลือ icon-only rail 72px, stat-grid 2 คอลัมน์, chart-grid 1 คอลัมน์
+  - สมาร์ทโฟน (≤640px): sidebar เป็น off-canvas drawer เปิด/ปิดด้วยปุ่มแฮมเบอร์เกอร์ + overlay, stat/chart/form-grid เหลือ 1 คอลัมน์, ห่อทุกตารางด้วย `.table-scroll` ให้เลื่อนแนวนอนได้แทนที่จะพังเลย์เอาต์
+  - ทดสอบผ่าน computed styles ที่ 1280px/820px/390px ครบทุก breakpoint (รวมกลไกเปิด/ปิด drawer) — เจอ artifact ปลอมจาก CSS transition ค้างใน headless browser ระหว่างทดสอบ (ไม่ใช่บั๊กจริง ยืนยันด้วย `getAnimations().finish()`)
+ไฟล์ที่แก้ไข: `assets/css/style.css`, `assets/js/chart-theme.js`, `assets/js/nav-toggle.js` (ใหม่), `dashboard.html`, `equipment-list.html`, `equipment-detail.html`, `equipment-form.html`, `import.html`, `login.html`
+Commit:
+- `45cc90f` feat: redesign UI with sidebar navigation and refreshed component styles (รอบที่ 1)
+- `43c70bf` feat: apply Blueprint theme and add responsive layout for tablet/mobile (รอบที่ 2+3)
+ทั้งสอง commit เป็น local เท่านั้น ยังไม่ push
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มีเพิ่มเติมจาก session นี้ — งานคงค้างเดิมยังอยู่ (ตั้งค่า LINE token จริง, Windows Task Scheduler, เปลี่ยนรหัสผ่านทดสอบก่อนใช้งานจริง)
+ปิด session: หยุด PHP built-in server และ MariaDB (XAMPP) ตามคำขอผู้ใช้ กลับมาทำต่อได้วันถัดไป
+
+---
+
+## [2026-07-19] ตรวจสอบสโคปตามไฟล์นำเสนอ + ตั้งค่า LINE token จริง
+สถานะ: ผ่าน
+สิ่งที่ทำ:
+- เปิด environment ทดสอบต่อ (MariaDB + PHP built-in server) ตรวจสอบ UI ที่ทำไว้เมื่อวาน (Blueprint theme + responsive) ยังทำงานถูกต้องครบทุก breakpoint
+- ผู้ใช้ส่งไฟล์นำเสนอโครงงาน (`ระบบแสดงผลและติดตามสถานะการสอบเทียบเครื่องมือ....pdf`, 5 หน้า) ให้ตรวจสอบสโคป — ไฟล์มีปัญหา text layer เสีย (font ไม่มี ToUnicode CMap) จึงแปลงเป็นภาพด้วย PyMuPDF แล้วอ่านด้วยสายตาแทน — สรุปผล: สโคปที่ทำไปทั้งหมด (ประชากร 11 คน Technical Support, เทคโนโลยี HTML5/CSS/JS/PHP/MySQL, Dashboard+กราฟ, แจ้งเตือนใกล้ครบกำหนด, ที่มาจาก Excel) ตรงกับไฟล์นำเสนอ ไม่มีจุดที่ทำเกินขอบเขต
+- **ตั้งค่า LINE Messaging API จริง**: ผู้ใช้สร้าง Provider + Messaging API Channel ใน LINE Developers Console/OA Manager เอง ได้ค่า Channel access token (long-lived) และ user ID (`Ue3d2b1f...`) มาให้ → ใส่ลง `.env` จริง (`LINE_CHANNEL_ACCESS_TOKEN`, `LINE_TARGET_ID`) — **ไม่ commit** (`.env` อยู่ใน `.gitignore` แล้ว)
+- Restart PHP dev server เพื่อให้อ่านค่า `.env` ใหม่ (built-in server เป็น process เดียวรันต่อเนื่อง ค่าที่ตั้งด้วย `putenv` ในคำขอแรกจะค้างอยู่จนกว่าจะ restart)
+- ทดสอบส่งจริงผ่านปุ่ม "ตรวจสอบและส่งแจ้งเตือนตอนนี้" ในหน้า Dashboard → ส่งสำเร็จ 2 รายการ (EQ-0002 Pressure Gauge threshold 7 วัน, EQ-0003 Torque Wrench threshold 30 วัน) บันทึกลง `notification_log` ถูกต้อง — **ผู้ใช้ยืนยันได้รับข้อความจริงในแอป LINE แล้ว** (แนบภาพหน้าจอ LINE ยืนยัน)
+Commit: (ดู hash จริงจาก `git log` — เฉพาะ `PROGRESS.md`, ไม่มีการแก้โค้ดโปรเจกต์รอบนี้)
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: งานคงค้างที่เหลือ — ตั้ง Windows Task Scheduler จริงสำหรับรันแจ้งเตือนอัตโนมัติ, เปลี่ยนรหัสผ่านทดสอบ (`Password123!`) ก่อนใช้งานจริง, import รายชื่อพนักงาน Technical Support จริง 11 คน (ตอนนี้มีแค่ user ทดสอบ 3 คน)
