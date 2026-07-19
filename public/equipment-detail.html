@@ -64,11 +64,12 @@
                     <th>หน่วยงาน</th>
                     <th>เลขที่ใบรับรอง</th>
                     <th>ผลลัพธ์</th>
+                    <th>ไฟล์แนบ</th>
                     <th>จัดการ</th>
                 </tr>
             </thead>
             <tbody id="recordsTableBody">
-                <tr><td colspan="6" class="muted">กำลังโหลด...</td></tr>
+                <tr><td colspan="7" class="muted">กำลังโหลด...</td></tr>
             </tbody>
         </table>
         </div>
@@ -111,6 +112,12 @@
                 <div class="form-field full">
                     <label>หมายเหตุ</label>
                     <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="form-field full">
+                    <label>แนบไฟล์ใบรับรอง (PDF/JPG/PNG, ไม่เกิน 10MB)</label>
+                    <input type="file" id="certificateFile" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="muted" id="currentCertificateNote"></div>
+                    <div class="field-error" id="err_certificate"></div>
                 </div>
             </div>
             <div class="toolbar">

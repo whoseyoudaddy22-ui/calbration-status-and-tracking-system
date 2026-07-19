@@ -2,7 +2,7 @@
 
 class CalibrationRecordController
 {
-    public function __construct(private CalibrationRecord $model)
+    public function __construct(private CalibrationRecord $model, private CertificateStorageService $certificateStorage)
     {
     }
 
@@ -64,13 +64,74 @@ class CalibrationRecordController
 
     public function destroy(int $id): array
     {
-        if (!$this->model->find($id)) {
+        $row = $this->model->find($id);
+        if (!$row) {
             return ['status' => 404, 'body' => ['success' => false, 'error' => 'Calibration record not found']];
         }
 
+        $this->certificateStorage->delete($row['certificate_file']);
         $this->model->delete($id);
 
         return ['status' => 200, 'body' => ['success' => true, 'data' => null]];
+    }
+
+    public function uploadCertificate(int $id, array $files): array
+    {
+        $row = $this->model->find($id);
+        if (!$row) {
+            return ['status' => 404, 'body' => ['success' => false, 'error' => 'Calibration record not found']];
+        }
+
+        if (!isset($files['certificate'])) {
+            return ['status' => 400, 'body' => ['success' => false, 'error' => 'No file uploaded (field name must be "certificate")']];
+        }
+
+        try {
+            $storedName = $this->certificateStorage->save($files['certificate']);
+        } catch (InvalidArgumentException $e) {
+            return ['status' => 400, 'body' => ['success' => false, 'error' => $e->getMessage()]];
+        }
+
+        $this->certificateStorage->delete($row['certificate_file']);
+        $this->model->setCertificateFile($id, $storedName);
+
+        return ['status' => 200, 'body' => ['success' => true, 'data' => $this->model->find($id)]];
+    }
+
+    public function deleteCertificate(int $id): array
+    {
+        $row = $this->model->find($id);
+        if (!$row) {
+            return ['status' => 404, 'body' => ['success' => false, 'error' => 'Calibration record not found']];
+        }
+
+        $this->certificateStorage->delete($row['certificate_file']);
+        $this->model->setCertificateFile($id, null);
+
+        return ['status' => 200, 'body' => ['success' => true, 'data' => $this->model->find($id)]];
+    }
+
+    /**
+     * Streams the file directly and exits on success; returns an error
+     * array (routed through the normal JSON responder) only on failure.
+     */
+    public function streamCertificate(int $id): ?array
+    {
+        $row = $this->model->find($id);
+        if (!$row || empty($row['certificate_file'])) {
+            return ['status' => 404, 'body' => ['success' => false, 'error' => 'No certificate attached']];
+        }
+
+        $path = $this->certificateStorage->path($row['certificate_file']);
+        if (!is_file($path)) {
+            return ['status' => 404, 'body' => ['success' => false, 'error' => 'Certificate file is missing on disk']];
+        }
+
+        header('Content-Type: ' . $this->certificateStorage->mimeType($row['certificate_file']));
+        header('Content-Disposition: inline; filename="' . basename($path) . '"');
+        header('Content-Length: ' . filesize($path));
+        readfile($path);
+        exit;
     }
 
     private function validate(array $input): Validator

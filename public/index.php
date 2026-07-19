@@ -16,6 +16,7 @@ if ($requestPath === '/') {
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../src/services/Validator.php';
+require __DIR__ . '/../src/services/CertificateStorageService.php';
 require __DIR__ . '/../src/services/ExcelImportService.php';
 require __DIR__ . '/../src/services/ImportMappingService.php';
 require __DIR__ . '/../src/models/Equipment.php';
@@ -93,8 +94,20 @@ try {
     }
 
     if (($segments[0] ?? '') === 'calibration-records') {
-        $controller = new CalibrationRecordController(new CalibrationRecord($pdo));
+        $controller = new CalibrationRecordController(new CalibrationRecord($pdo), new CertificateStorageService());
         $id = isset($segments[1]) ? (int) $segments[1] : null;
+        $subAction = $segments[2] ?? null;
+
+        if ($id !== null && $subAction === 'certificate') {
+            $result = match (true) {
+                $method === 'GET' => $controller->streamCertificate($id),
+                $method === 'POST' => $controller->uploadCertificate($id, $_FILES),
+                $method === 'DELETE' => $controller->deleteCertificate($id),
+                default => ['status' => 405, 'body' => ['success' => false, 'error' => 'Method not allowed']],
+            };
+
+            respond($result['status'], $result['body']);
+        }
 
         $result = match (true) {
             $method === 'GET' && $id === null => $controller->index($_GET),

@@ -12,6 +12,8 @@ const recordForm = document.getElementById('recordForm');
 const recordFormTitle = document.getElementById('recordFormTitle');
 const addRecordBtn = document.getElementById('addRecordBtn');
 const cancelRecordBtn = document.getElementById('cancelRecordBtn');
+const certificateFileInput = document.getElementById('certificateFile');
+const currentCertificateNote = document.getElementById('currentCertificateNote');
 
 function resultBadge(result) {
     return `<span class="badge badge-${result}">${result}</span>`;
@@ -57,12 +59,12 @@ async function loadRecords() {
     const res = await Api.get(`/calibration-records?equipment_id=${equipmentId}`);
 
     if (!res.success) {
-        recordsTableBody.innerHTML = '<tr><td colspan="6" class="muted">โหลดประวัติไม่สำเร็จ</td></tr>';
+        recordsTableBody.innerHTML = '<tr><td colspan="7" class="muted">โหลดประวัติไม่สำเร็จ</td></tr>';
         return;
     }
 
     if (res.data.length === 0) {
-        recordsTableBody.innerHTML = '<tr><td colspan="6" class="muted">ยังไม่มีประวัติการสอบเทียบ</td></tr>';
+        recordsTableBody.innerHTML = '<tr><td colspan="7" class="muted">ยังไม่มีประวัติการสอบเทียบ</td></tr>';
         return;
     }
 
@@ -73,6 +75,11 @@ async function loadRecords() {
             <td>${r.calibration_agency}</td>
             <td>${r.certificate_no ?? '-'}</td>
             <td>${resultBadge(r.result)}</td>
+            <td>
+                ${r.certificate_file
+                    ? `<a class="icon-btn" href="/api/calibration-records/${r.id}/certificate" target="_blank" title="ดูใบรับรอง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg></a>`
+                    : '<span class="muted">-</span>'}
+            </td>
             <td class="actions-cell">
                 <button type="button" class="icon-btn" data-edit="${r.id}" title="แก้ไข"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button>
                 <button type="button" class="icon-btn icon-btn-danger" data-delete="${r.id}" title="ลบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
@@ -97,6 +104,7 @@ function closeRecordForm() {
     recordFormCard.style.display = 'none';
     recordForm.reset();
     document.getElementById('recordId').value = '';
+    currentCertificateNote.textContent = '';
     clearFieldErrors();
 }
 
@@ -112,8 +120,35 @@ function editRecord(id, records) {
     document.getElementById('certificate_no').value = record.certificate_no ?? '';
     document.getElementById('result').value = record.result;
     document.getElementById('notes').value = record.notes ?? '';
+    currentCertificateNote.textContent = record.certificate_file
+        ? 'มีไฟล์แนบอยู่แล้ว — เลือกไฟล์ใหม่เพื่อแทนที่'
+        : '';
 
     openRecordForm();
+}
+
+async function uploadCertificateIfSelected(recordId) {
+    const file = certificateFileInput.files[0];
+    if (!file) {
+        return true;
+    }
+
+    const formData = new FormData();
+    formData.append('certificate', file);
+
+    const response = await fetch(`/api/calibration-records/${recordId}/certificate`, {
+        method: 'POST',
+        body: formData,
+    });
+    const json = await response.json().catch(() => ({ success: false, error: 'Invalid server response' }));
+
+    if (!json.success) {
+        document.getElementById('err_certificate').textContent =
+            typeof json.error === 'string' ? json.error : 'แนบไฟล์ไม่สำเร็จ';
+        return false;
+    }
+
+    return true;
 }
 
 async function deleteRecord(id) {
@@ -132,6 +167,7 @@ addRecordBtn.addEventListener('click', () => {
     recordFormTitle.textContent = 'เพิ่มประวัติการสอบเทียบ';
     recordForm.reset();
     document.getElementById('recordId').value = '';
+    currentCertificateNote.textContent = '';
     openRecordForm();
 });
 
@@ -159,6 +195,12 @@ recordForm.addEventListener('submit', async (e) => {
 
     if (!res.success) {
         showFieldErrors(res.error);
+        return;
+    }
+
+    const uploadOk = await uploadCertificateIfSelected(res.data.id);
+    if (!uploadOk) {
+        loadRecords();
         return;
     }
 

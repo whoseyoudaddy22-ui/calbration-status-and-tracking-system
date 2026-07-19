@@ -16,6 +16,10 @@ composer.phar
 /storage/logs/*
 /cache/
 
+# Uploaded calibration certificate files (real documents, not source)
+/storage/certificates/*
+!/storage/certificates/.gitkeep
+
 # OS / editor
 .DS_Store
 Thumbs.db

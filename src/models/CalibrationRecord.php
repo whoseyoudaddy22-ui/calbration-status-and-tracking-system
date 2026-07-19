@@ -93,4 +93,10 @@ class CalibrationRecord
 
         return $stmt->execute(['id' => $id]);
     }
+
+    public function setCertificateFile(int $id, ?string $storedName): void
+    {
+        $stmt = $this->pdo->prepare('UPDATE calibration_records SET certificate_file = :certificate_file WHERE id = :id');
+        $stmt->execute(['id' => $id, 'certificate_file' => $storedName]);
+    }
 }
