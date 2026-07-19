@@ -148,3 +148,34 @@ Commit:
 - ทดสอบส่งจริงผ่านปุ่ม "ตรวจสอบและส่งแจ้งเตือนตอนนี้" ในหน้า Dashboard → ส่งสำเร็จ 2 รายการ (EQ-0002 Pressure Gauge threshold 7 วัน, EQ-0003 Torque Wrench threshold 30 วัน) บันทึกลง `notification_log` ถูกต้อง — **ผู้ใช้ยืนยันได้รับข้อความจริงในแอป LINE แล้ว** (แนบภาพหน้าจอ LINE ยืนยัน)
 Commit: (ดู hash จริงจาก `git log` — เฉพาะ `PROGRESS.md`, ไม่มีการแก้โค้ดโปรเจกต์รอบนี้)
 สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: งานคงค้างที่เหลือ — ตั้ง Windows Task Scheduler จริงสำหรับรันแจ้งเตือนอัตโนมัติ, เปลี่ยนรหัสผ่านทดสอบ (`Password123!`) ก่อนใช้งานจริง, import รายชื่อพนักงาน Technical Support จริง 11 คน (ตอนนี้มีแค่ user ทดสอบ 3 คน)
+
+---
+
+## [2026-07-19] เพิ่มระบบจัดการผู้ใช้ (admin-only CRUD) — บันทึกย้อนหลัง
+> หมายเหตุ: entry นี้เขียนย้อนหลังหลัง context window ถูกล้างกลาง session ทำให้ไม่ได้ append ตอนจบ session จริง สรุปจาก `git show d67ddfd` และ CLAUDE.md ข้อ 4 กำหนดให้ทุก session ต้องมี log
+
+สถานะ: ผ่าน
+สิ่งที่ทำ: ปิดช่องว่างที่ใหญ่ที่สุดจากการตรวจสโคป (session ก่อนหน้า) — การ onboard พนักงาน Technical Support จริง 11 คนต้องมีทางสร้าง/แก้ไข/ปิดการใช้งาน account โดยไม่ต้องแก้ SQL มือ:
+- เพิ่ม `src/controllers/UserController.php` (index/show/store/update/destroy) เฉพาะ admin เท่านั้นที่เรียกได้, validate username/full_name/role (enum admin/technical_support/auditor/visitor)/password (ขั้นต่ำ 8 ตัวอักษร), กันสร้าง username ซ้ำ, ตัด `password_hash` ออกจาก response เสมอ
+- เพิ่ม method ใน `src/models/User.php` รองรับ CRUD ผ่าน PDO prepared statement, `deactivate()` เป็น soft action (ไม่ hard delete)
+- `destroy()` กันแอดมิน deactivate บัญชีตัวเอง (เช็คกับ `$_SESSION['user_id']`)
+- เพิ่ม route `/api/users` ใน `public/index.php` (GET list/detail, POST, PUT, DELETE)
+- เพิ่มหน้า `users.html` + `user-form.html` (ฟอร์มเดียวใช้ทั้งเพิ่ม/แก้ไข) พร้อม JS (`users.js`, `user-form.js`)
+- ซ่อนเมนู "จัดการผู้ใช้" ใน sidebar ทุกหน้าสำหรับ session ที่ role ไม่ใช่ admin
+Commit: `d67ddfd` feat: add user management (admin-only CRUD) — local เท่านั้น
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มีเพิ่มเติม — งานคงค้างเดิมยังอยู่ (Windows Task Scheduler, เปลี่ยนรหัสผ่านทดสอบ, import รายชื่อจริง 11 คน — ตอนนี้ทำได้แล้วผ่านหน้านี้แต่ยังไม่ได้ import จริง)
+
+---
+
+## [2026-07-19] แนบไฟล์ใบรับรองสอบเทียบเข้า calibration record — บันทึกย้อนหลัง
+> หมายเหตุ: entry นี้เขียนย้อนหลังด้วยเหตุผลเดียวกับ entry ก่อนหน้า สรุปจาก `git show c4f1718`
+
+สถานะ: ผ่าน
+สิ่งที่ทำ: ปิดช่องว่างที่สองจากการตรวจสโคป — ประวัติการสอบเทียบยังไม่มีทางอ้างอิงไฟล์ใบรับรองจริง:
+- เพิ่ม `src/services/CertificateStorageService.php` — เก็บไฟล์ที่ `storage/certificates/` (นอก public web root ตั้งใจ ไม่ให้เข้าถึงตรงได้), จำกัดนามสกุล PDF/JPG/JPEG/PNG, ขนาดไม่เกิน 10MB, ตั้งชื่อไฟล์ใหม่แบบสุ่ม (`random_bytes` + นามสกุลเดิม) กันชนกันและกัน path/name เดา
+- เพิ่ม migration `..._add_certificate_file_to_calibration_records_table.sql` และ column ใน `src/models/CalibrationRecord.php`
+- เพิ่ม endpoint `/api/calibration-records/{id}/certificate` ใน `public/index.php`: GET = stream ไฟล์ (ผ่าน auth session เท่านั้น), POST = upload, DELETE = ลบไฟล์ — ผูกกับ `CalibrationRecordController` (เพิ่ม `uploadCertificate`/`streamCertificate`/`deleteCertificate`)
+- เพิ่ม UI แนบไฟล์ (ไอคอนคลิปหนีบกระดาษ) ในหน้า `equipment-detail.html`/`equipment-detail.js`
+- เพิ่ม `storage/certificates/.gitkeep` และปรับ `.gitignore` ไม่ commit ไฟล์ใบรับรองจริงที่อัปโหลด
+Commit: `c4f1718` feat: attach certificate files to calibration records — local เท่านั้น
+สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: ไม่มีเพิ่มเติม — งานคงค้างเดิมยังอยู่ (Windows Task Scheduler, เปลี่ยนรหัสผ่านทดสอบ, import รายชื่อจริง 11 คน)
