@@ -192,3 +192,30 @@ Commit: `c4f1718` feat: attach certificate files to calibration records — loca
 - ปิด session ตามคำขอผู้ใช้: หยุด PHP built-in server (`Stop-Process`) และ shutdown MariaDB แบบ graceful ผ่าน `mysqladmin -u root shutdown` (ไม่ใช่ Windows Service จึงปิดตรงได้ปลอดภัย ไม่กระทบ process อื่น) ยืนยันไม่มี process ค้างหลังปิด
 Commit: (ดู hash จริงจาก `git log` — เฉพาะ `PROGRESS.md` ไม่มีการแก้โค้ดโปรเจกต์รอบนี้)
 สิ่งที่ต้องตัดสินใจ/รอผู้ใช้: งานคงค้างเดิมยังอยู่ทั้งหมด — ตั้ง Windows Task Scheduler จริง (ผู้ใช้ต้องทำเอง), เปลี่ยนรหัสผ่านทดสอบก่อนใช้งานจริง/ก่อน handover, import รายชื่อพนักงานจริง 11 คน (รอข้อมูลจากผู้ใช้/ลูกค้า) — แบบประเมินประสิทธิภาพและแบบสอบถามความพึงพอใจไม่อยู่ในสโคปงานพัฒนาอีกต่อไปตามที่ผู้ใช้ยืนยัน
+
+---
+
+## [2026-07-19] Push ขึ้น remote + ตรวจสอบสถานะล่าสุดก่อนล้าง context
+
+สถานะ ณ จุดนี้: **ผ่าน — โค้ดครบ WBS Module 0–8 ทั้งหมด อยู่ใน git ครบ และ push ขึ้น GitHub แล้ว**
+
+### สถานะ Git
+- Push `master` → `origin/main` สำเร็จ (`752027c..fe39605`), ตอนนี้ local `master` sync ตรงกับ `origin/main` เป๊ะ (`up to date`, ไม่มี ahead/behind)
+- `git status` สะอาด ไม่มีไฟล์ค้าง
+- Commit ล่าสุด: `fe39605` chore: log scope re-check, demo readiness verification, and session close
+
+### สถานะเครื่อง Dev
+- PHP built-in server และ MariaDB (XAMPP) **ปิดแล้วทั้งคู่** (ตรวจสอบด้วย `Get-Process` ไม่พบ `mysqld`/`php` ค้าง) — วันถัดไปต้องเปิดใหม่เองก่อนเริ่มงาน:
+  ```bash
+  # เปิด MariaDB ผ่าน XAMPP Control Panel ก่อน แล้วค่อยรัน
+  php -S localhost:8000 -t public public/index.php
+  ```
+- `.env` ยังมี LINE token จริงต่ออยู่ — ระวังเรื่องแจ้งเตือนจริงหลุดถ้ากดปุ่มทดสอบใน Dashboard
+
+### รายการที่ต้องทำต่อวันพรุ่งนี้ (เรียงตามลำดับความสำคัญ)
+1. **เปลี่ยนรหัสผ่านทดสอบ** `Password123!` ของทุก account ก่อนใช้งานจริง/ก่อน handover ให้ลูกค้า
+2. **Import รายชื่อพนักงานจริง 11 คน** ผ่านหน้า User Management — รอข้อมูลจริง (ชื่อ/username/role) จากผู้ใช้ก่อนเริ่ม
+3. **ตั้งค่า Windows Task Scheduler จริง** สำหรับรันแจ้งเตือน LINE อัตโนมัติ — เป็นการแก้ไข system settings ต้องให้ผู้ใช้ทำเอง Claude เตรียมคำสั่ง/ขั้นตอนให้ได้ถ้าต้องการ แต่ยังไม่ได้เตรียมไว้ ณ จุดนี้
+4. งานส่วนแบบประเมินประสิทธิภาพ/แบบสอบถามความพึงพอใจ **ไม่อยู่ในสโคปงานพัฒนา** (ผู้ใช้ยืนยันแล้วว่าเป็นความรับผิดชอบของผู้ว่าจ้าง) — ไม่ต้องทำ ไม่ต้องติดตาม
+
+หมายเหตุ: ผู้ใช้แจ้งว่าจะ clear context window ของ Claude Code 1 รอบหลังจากนี้ (ใกล้เต็ม) — เมื่อกลับมาทำงานวันถัดไป ให้เริ่มจากอ่าน PROGRESS.md entry นี้และ CLAUDE.md ก่อนเสมอ ไม่ต้องเดาสถานะจากความจำเก่า
